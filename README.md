@@ -1,19 +1,30 @@
 <!--
   GitHub PROFILE README for github.com/rsvptr
-  This file belongs in the special repo named "rsvptr" (github.com/rsvptr/rsvptr),
-  saved as README.md at its root. GitHub renders it on the profile page.
+  Belongs in the special repo named "rsvptr" (github.com/rsvptr/rsvptr) as README.md.
+
+  Image services in use (all verified loading at build time):
+    - readme-typing-svg.demolab.com ........... animated typing header
+    - streak-stats.demolab.com ................ contribution streak card
+    - github-readme-activity-graph.vercel.app . contribution line graph
+    - capsule-render.vercel.app ............... top banner and footer wave
+    - img.shields.io .......................... all badges
+
+  Left OUT on purpose: the classic github-readme-stats "stats" and "top languages"
+  cards and the github-profile-trophy row. Their public hosts were rate-limited
+  (HTTP 503 and 402) and would render as broken images. To add the stats cards back
+  reliably, self-host github-readme-stats in ~2 minutes: fork
+  https://github.com/anuraghazra/github-readme-stats, deploy it to Vercel with a PAT_1
+  token, then embed:
+    https://<your-app>.vercel.app/api?username=rsvptr&show_icons=true&hide_border=true&title_color=b98aff&icon_color=d43fc4&text_color=c7c5d0&bg_color=0d0b14
 -->
 
 <div align="center">
 
-<h1>Romy Peter</h1>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=7C4DEB&text=Romy%20Peter&fontColor=FFFFFF&fontSize=56&fontAlignY=40&desc=Cybersecurity%20Graduate%20%40%20Irish%20Rail&descAlignY=60&descSize=18&animation=fadeIn" alt="Romy Peter, Cybersecurity Graduate at Iarnród Éireann (Irish Rail)" width="100%" />
 
-<p><b>Cybersecurity Graduate @ Iarnród Éireann (Irish Rail)</b></p>
-
-<p>
-  Security operations and business continuity for critical national infrastructure.<br/>
-  I build small, working security tools, and I break things on purpose to understand them.
-</p>
+<a href="https://romy2k.com">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=B98AFF&center=true&vCenter=true&width=820&height=48&lines=Security+operations+and+business+continuity;Detection+and+response.+Cryptography.+Cloud+and+AI+security.+OSINT.;I+build+small%2C+working+security+tools;...+and+break+things+on+purpose+to+understand+them" alt="What I work on" />
+</a>
 
 <p>
   <a href="https://romy2k.com"><img src="https://img.shields.io/badge/Portfolio-romy2k.com-7C4DEB?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
@@ -107,12 +118,13 @@ Away from the day job I build things. My projects tend to be small, working tool
 
 ---
 
+## GitHub activity
+
 <div align="center">
 
-### GitHub activity
+<img src="https://streak-stats.demolab.com?user=rsvptr&hide_border=true&background=0D0B14&stroke=2A2540&ring=B98AFF&fire=D43FC4&currStreakLabel=B98AFF&sideLabels=C7C5D0&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8B889D&excludeDaysLabel=8B889D" alt="GitHub streak" width="80%" />
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=rsvptr&show_icons=true&include_all_commits=true&hide_border=true&title_color=b98aff&icon_color=d43fc4&text_color=c7c5d0&bg_color=0d0b14" alt="Romy's GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rsvptr&layout=compact&langs_count=8&hide_border=true&title_color=b98aff&text_color=c7c5d0&bg_color=0d0b14" alt="Top languages" />
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=rsvptr&bg_color=0d0b14&color=b98aff&line=7c4deb&point=d43fc4&area=true&area_color=7c4deb&hide_border=true" alt="Contribution graph" width="100%" />
 
 </div>
 
@@ -125,5 +137,7 @@ Happy to talk cybersecurity, resilience, or building tools.
 <a href="https://romy2k.com"><img src="https://img.shields.io/badge/romy2k.com-7C4DEB?style=for-the-badge&logo=vercel&logoColor=white" alt="romy2k.com" /></a>
 <a href="https://www.linkedin.com/in/romy-peter/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:romysvn.p@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=120&color=7C4DEB" alt="" width="100%" />
 
 </div>
