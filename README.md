@@ -3,11 +3,24 @@
   Belongs in the special repo named "rsvptr" (github.com/rsvptr/rsvptr) as README.md.
 
   Image services in use (all verified loading at build time):
-    - readme-typing-svg.demolab.com ........... animated typing header
+    - readme-typing-svg.demolab.com ........... animated typing header and footer sign-off
+    - capsule-render.vercel.app ............... gradient banner and footer wave
     - streak-stats.demolab.com ................ contribution streak card
     - github-readme-activity-graph.vercel.app . contribution line graph
-    - capsule-render.vercel.app ............... top banner and footer wave
     - img.shields.io .......................... all badges
+    - komarev.com/ghpvc ....................... profile view counter
+    - user-images.githubusercontent.com ....... animated gradient divider, a GitHub-hosted
+                                                gif hotlinked by thousands of profiles,
+                                                stable since 2021
+
+  Layout notes:
+    - The typing SVG clips (it does not wrap) any line wider than its `width` canvas,
+      and the profile README column is only about 800px wide. Keep each line under
+      roughly 55 characters at size 22. The old single line "Detection and response.
+      Cryptography. Cloud and AI security. OSINT." was 68 characters (about 900px in
+      JetBrains Mono at 22px) and got cut off, so it is now split across two lines.
+    - The banner and footer wave carry the site gradient (#7C4DEB to #D43FC4) via
+      capsule-render's stop syntax: color=0:7C4DEB,100:D43FC4.
 
   Left OUT on purpose: the classic github-readme-stats "stats" and "top languages"
   cards and the github-profile-trophy row. Their public hosts were rate-limited
@@ -16,14 +29,44 @@
   https://github.com/anuraghazra/github-readme-stats, deploy it to Vercel with a PAT_1
   token, then embed:
     https://<your-app>.vercel.app/api?username=rsvptr&show_icons=true&hide_border=true&title_color=b98aff&icon_color=d43fc4&text_color=c7c5d0&bg_color=0d0b14
+
+  Optional upgrade, the contribution snake: it needs a small GitHub Action in this
+  repo (it renders your contribution grid to an SVG on a schedule, in the profile
+  colours below). Create .github/workflows/snake.yml containing:
+
+    name: snake
+    on:
+      schedule:
+        - cron: "0 3 * * *"
+      workflow_dispatch:
+      push:
+        branches: [main]
+    permissions:
+      contents: write
+    jobs:
+      snake:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: Platane/snk/svg-only@v3
+            with:
+              github_user_name: rsvptr
+              outputs: dist/snake.svg?color_snake=#7C4DEB&color_dots=#161320,#2A2540,#7C4DEB,#B98AFF,#D43FC4
+          - uses: crazy-max/ghaction-github-pages@v4
+            with:
+              target_branch: output
+              build_dir: dist
+            env:
+              GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  After its first run, uncomment the snake <img> in the "GitHub activity" section.
 -->
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=7C4DEB&text=Romy%20Peter&fontColor=FFFFFF&fontSize=56&fontAlignY=40&desc=Cybersecurity%20Graduate%20%40%20Irish%20Rail&descAlignY=60&descSize=18&animation=fadeIn" alt="Romy Peter, Cybersecurity Graduate at Iarnród Éireann (Irish Rail)" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:7C4DEB,100:D43FC4&text=Romy%20Peter&fontColor=FFFFFF&fontSize=56&fontAlignY=40&desc=Cybersecurity%20Graduate%20%40%20Irish%20Rail&descAlignY=60&descSize=18&animation=fadeIn" alt="Romy Peter, Cybersecurity Graduate at Iarnród Éireann (Irish Rail)" width="100%" />
 
 <a href="https://romy2k.com">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=B98AFF&center=true&vCenter=true&width=820&height=48&lines=Security+operations+and+business+continuity;Detection+and+response.+Cryptography.+Cloud+and+AI+security.+OSINT.;I+build+small%2C+working+security+tools;...+and+break+things+on+purpose+to+understand+them" alt="What I work on" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=B98AFF&center=true&vCenter=true&width=780&height=48&lines=Security+operations+and+business+continuity;Detection+and+response.+Cryptography.;Cloud+and+AI+security.+OSINT.;I+build+small%2C+working+security+tools;...+and+break+things+on+purpose+to+understand+them" alt="What I work on" />
 </a>
 
 <p>
@@ -35,7 +78,7 @@
 
 </div>
 
----
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" />
 
 ## About
 
@@ -47,7 +90,7 @@ Away from the day job I build things. My projects tend to be small, working tool
 
 > On the Irish Rail graduate programme, currently in the business continuity rotation.
 
----
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" />
 
 ## Featured work
 
@@ -68,7 +111,7 @@ Away from the day job I build things. My projects tend to be small, working tool
 | **[TruePeak](https://github.com/rsvptr/truepeak)** | A loudness and true-peak review tool that runs entirely in the browser, following ITU-R BS.1770 and EBU R128. Load audio, read the numbers, compare a batch, export the results. Nothing is uploaded anywhere. It came out of my audiophile habit. | Next.js, TypeScript, Tailwind, WebAssembly (ffmpeg.wasm) · [live](https://true-peak.vercel.app/) |
 | **[Celluloid](https://github.com/rsvptr/celluloid)** | A private film and TV tracker that turns your taste into what to watch next. You log what you have seen and how you felt about it, and Claude reads the whole picture to suggest a title. It runs on your own database, behind your own login. | Next.js 16, React 19, Prisma, Neon Postgres, Claude, TMDB · [live](https://mycelluloid.vercel.app) |
 
----
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" />
 
 ## Toolbox
 
@@ -108,7 +151,7 @@ Away from the day job I build things. My projects tend to be small, working tool
 
 **Practice areas**  `Incident response` · `Business continuity` · `OSINT` · `Phishing analysis` · `Vulnerability management` · `Risk assessment` · `Security awareness`
 
----
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" />
 
 ## Certifications and education
 
@@ -116,11 +159,15 @@ Away from the day job I build things. My projects tend to be small, working tool
 - **MEng Cyber Security**, University of Limerick, First Class Honours (2024 to 2025). Cryptography, secure networks, data forensics, and biometrics.
 - **BTech Computer Science and Engineering**, IIIT Sri City (2019 to 2023).
 
----
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" />
 
 ## GitHub activity
 
 <div align="center">
+
+<!-- Uncomment once the snake workflow (see the comment at the top of this file) has run:
+<img src="https://raw.githubusercontent.com/rsvptr/rsvptr/output/snake.svg" alt="Contribution snake" width="100%" />
+-->
 
 <img src="https://streak-stats.demolab.com?user=rsvptr&hide_border=true&background=0D0B14&stroke=2A2540&ring=B98AFF&fire=D43FC4&currStreakLabel=B98AFF&sideLabels=C7C5D0&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8B889D&excludeDaysLabel=8B889D" alt="GitHub streak" width="80%" />
 
@@ -128,16 +175,19 @@ Away from the day job I build things. My projects tend to be small, working tool
 
 </div>
 
----
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" alt="" />
 
 <div align="center">
 
-Happy to talk cybersecurity, resilience, or building tools.
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&pause=1800&color=B98AFF&center=true&vCenter=true&width=640&height=36&lines=Happy+to+talk+cybersecurity%2C+resilience%2C+or+building+tools.;Thanks+for+stopping+by." alt="Happy to talk cybersecurity, resilience, or building tools." />
 
-<a href="https://romy2k.com"><img src="https://img.shields.io/badge/romy2k.com-7C4DEB?style=for-the-badge&logo=vercel&logoColor=white" alt="romy2k.com" /></a>
-<a href="https://www.linkedin.com/in/romy-peter/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="mailto:romysvn.p@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<p>
+  <a href="https://romy2k.com"><img src="https://img.shields.io/badge/romy2k.com-7C4DEB?style=for-the-badge&logo=vercel&logoColor=white" alt="romy2k.com" /></a>
+  <a href="https://www.linkedin.com/in/romy-peter/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="mailto:romysvn.p@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <img src="https://komarev.com/ghpvc/?username=rsvptr&style=for-the-badge&color=7c4deb&label=Profile+views" alt="Profile views" />
+</p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=120&color=7C4DEB" alt="" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=120&color=0:7C4DEB,100:D43FC4" alt="" width="100%" />
 
 </div>
